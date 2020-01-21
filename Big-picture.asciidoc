@@ -1,0 +1,111 @@
+* things to know
+- WebContent is the highest level of web page directories ==>path starts right under the /WebContent/~
+- identifiers :
+  "#" = id  /"."= class 
+- serialize() 
+ ==> do not use it!
+
+* regarding Action.jspx file
+- 
+
+
+* regarding .xml file
+- xml file name == transaction name(in .xml file)
+ ==>  should be identical!
+- sql ="field value" (in hong.xml) == hongAction.jspx method name 
+ ==> should be identical
+- <getProperty>emp_no</getProperty> ==> field that we want to know
+- <setProperty>user_name</setProperty> ==> field that we use to get what we want
+
+-------------------------------------------------
+<jsp:declaration>
+	<![CDATA[
+	
+	public void getUserId(HttpServletRequest req, HttpServletResponse resp, ViewMeta view)
+			throws ServletException, IOException, Exception
+	{
+		DataSet input = new DataSet();
+		DataSet output = new DataSet();
+		
+		bind(req, input);
+
+			req.setAttribute("templet-bypass", "true");
+			Logger.debug.println("GetUserId 실행");
+			Logger.debug.println("INPUT 정보: "+ input);
+		try
+		{
+			input.put("cmd", "getUserId");
+			output = interact.execute("/hong/Hong", input);
+			Logger.debug.println("output : " + output);
+			
+			String[] blockNames = new String[]{"emp_info"};			
+			String result = getJson(output, blockNames);
+			responseJson(result, resp);			
+		} catch(Exception ex)
+		{
+			Logger.warn.println(Utility.getStackTrace(ex));
+			responseXML(getXMLFormat(HTTPResultConstant.RESULT_INTERNAL_SERVER_ERROR, ex.getMessage(), ""), resp);
+		}
+	};
+	
+	]]>
+	</jsp:declaration>
+
+--------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------
+
+<?xml version='1.0' encoding='utf-8'?>
+<transaction name='Hong' protocolName='db1'>
+	<processor-info type='dbms' datasource=''>
+		<property name="sqlLogMode" value="bind"/>	
+		<script language="java" import="java.util.*">
+		<![CDATA[
+			String cmd = input.getText("cmd");
+			
+			
+			executeSQL(cmd, connection, input, output);
+		]]>
+		</script>
+		
+		<transaction-type>rollback</transaction-type>
+		
+		<sql id="getUserId">
+			<query>
+				SELECT
+					emp_no
+				FROM tb_cmm_emp
+				WHERE emp_nm =?
+			
+			
+			</query>
+			<mapping>
+				<setProperty>user_name</setProperty>
+				<getProperty>emp_no</getProperty>
+			</mapping>
+		</sql>
+		
+		
+	</processor-info>
+	
+	<input>
+		<block name="arg" repeat="1">
+			<field name='user_name' type='String' size=''/> 
+		</block>
+	</input>
+
+	
+	<output>
+		<block name="arg" repeat="1">
+			<field name='emp_no' type='String' size=''/>
+		</block>
+		
+		<block id="emp_info" name="emp_info" repeat="99999">
+			<field name='emp_no' type='String' size=''/>
+		</block>
+		
+	</output>
+</transaction>
+------------------------------------------------------------------------------------------
+
+
