@@ -58,7 +58,7 @@
 - serialize() 
  ==> do not use it!
 
-== regarding Action.jspx file
+== Action.jspx file
 - 
 ----
 <jsp:declaration>
@@ -96,7 +96,7 @@
 
 ----
 
-== regarding .xml file
+== .xml file
 - xml file name == transaction name(in .xml file)
  ==>  should be identical!
 - sql ="field value" (in hong.xml) == hongAction.jspx method name 
