@@ -16,7 +16,50 @@
  ==> should be identical
 - <getProperty>emp_no</getProperty> ==> field that we want to know
 - <setProperty>user_name</setProperty> ==> field that we use to get what we want
+----------------------------------------------------------------------------------------------------------------------
+<%@page language="java" contentType="text/html;charset=UTF-8"%>
+<head>
+	<script>
+		jQuery(document).ready(function(){
+			jQuery("#btn_submit").on("click",function(){
+				fn_getUserId();
+			});
+		});
+		function fn_getUserId()
+		{
+			jQuery.ajax({
+				url : '/hong/action/hongAction.jspx?cmd=getUserId', 
+				data : 
+				{
+					user_no:jQuery("#user_no").val(),
+					user_name:jQuery("#user_name").val()
 
+				},
+				type : 'POST',
+				async : false,
+				datatype: 'json',
+				error : function(xhr)
+		   		{
+					alert(xhr.status);
+				},
+				success:function(json) 
+				{
+						var rs = json.result.data.emp_info[0];
+						msgStart("사번은" + rs.emp_no +"입니다")
+				}
+				});
+		}
+	</script>
+</head>
+<body>
+
+	<input type ="text" id="user_no" placeholder="사번"/>
+	<input type ="text" id="user_name" placeholder="이름"/>
+	<span id="btn_submit" class="btn btn-xs btn-primary">
+		전송
+	</span>
+		
+</body>
 -------------------------------------------------
 <jsp:declaration>
 	<![CDATA[
