@@ -1,30 +1,18 @@
-* things to know
-- WebContent is the highest level of web page directories ==>path starts right under the /WebContent/~
-- identifiers :
-  "#" = id  /"."= class 
-- serialize() 
- ==> do not use it!
 
-* regarding Action.jspx file
-- 
+= Small Picture (DB 불러오기) 
 
-
-* regarding .xml file
-- xml file name == transaction name(in .xml file)
- ==>  should be identical!
-- sql ="field value" (in hong.xml) == hongAction.jspx method name 
- ==> should be identical
-- <getProperty>emp_no</getProperty> ==> field that we want to know
-- <setProperty>user_name</setProperty> ==> field that we use to get what we want
-----------------------------------------------------------------------------------------------------------------------
-<%@page language="java" contentType="text/html;charset=UTF-8"%>
+1. http://localhost:8080/call/admin/main.jspx?cmd=main 에서 실시간 모니터링 클릭
+2. 사번과 이름 입력창에서 이름 입력 -> 클릭시 _function fn_getUserId()_ 실행
+----
 <head>
 	<script>
 		jQuery(document).ready(function(){
 			jQuery("#btn_submit").on("click",function(){
 				fn_getUserId();
+				
 			});
 		});
+		
 		function fn_getUserId()
 		{
 			jQuery.ajax({
@@ -36,7 +24,7 @@
 
 				},
 				type : 'POST',
-				async : false,
+				async : false
 				datatype: 'json',
 				error : function(xhr)
 		   		{
@@ -60,7 +48,19 @@
 	</span>
 		
 </body>
---------------------------------------------------------------------------------------------------------------------------
+
+----
+== *things to know*
+
+- WebContent is the highest level of web page directories ==>path starts right under the /WebContent/~
+- identifiers :
+  "#" = id  /"."= class 
+- serialize() 
+ ==> do not use it!
+
+== regarding Action.jspx file
+- 
+----
 <jsp:declaration>
 	<![CDATA[
 	
@@ -94,10 +94,17 @@
 	]]>
 	</jsp:declaration>
 
---------------------------------------------------------------------------------------
+----
 
-----------------------------------------------------------------------------------
+== regarding .xml file
+- xml file name == transaction name(in .xml file)
+ ==>  should be identical!
+- sql ="field value" (in hong.xml) == hongAction.jspx method name 
+ ==> should be identical
+- <getProperty>emp_no</getProperty> ==> field that we want to know
+- <setProperty>user_name</setProperty> ==> field that we use to get what we want
 
+----
 <?xml version='1.0' encoding='utf-8'?>
 <transaction name='Hong' protocolName='db1'>
 	<processor-info type='dbms' datasource=''>
@@ -149,6 +156,5 @@
 		
 	</output>
 </transaction>
-------------------------------------------------------------------------------------------
-
+----
 
