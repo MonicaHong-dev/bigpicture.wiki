@@ -1,8 +1,9 @@
 
-= Small Picture (DB 불러오기) 
+= Small Picture (DB 불러오기)
+ 
+ 1. http://localhost:8080/call/admin/main.jspx?cmd=main 에서 실시간 모니터링 클릭
+ 2. 사번과 이름 입력창에서 이름 입력 -> 클릭시 _function fn_getUserId()_ 실행
 
-1. http://localhost:8080/call/admin/main.jspx?cmd=main 에서 실시간 모니터링 클릭
-2. 사번과 이름 입력창에서 이름 입력 -> 클릭시 _function fn_getUserId()_ 실행
 ----
 <head>
 	<script>
@@ -48,18 +49,11 @@
 	</span>
 		
 </body>
-
 ----
-== *things to know*
-
-- WebContent is the highest level of web page directories ==>path starts right under the /WebContent/~
-- identifiers :
-  "#" = id  /"."= class 
-- serialize() 
- ==> do not use it!
-
-== Action.jspx file
-- 
+[start=3]
+. hongAction.jspx 실행 -> getUserId 함수 실행
+  * input.put("cmd", "getUserId"); --> 인풋값은 'cmd'와 'getUserId'
+  * output = interact.execute("/hong/Hong", input); --> 아웃풋은 hong 폴더 및 Hong.xml에 인풋을 넣은 값
 ----
 <jsp:declaration>
 	<![CDATA[
@@ -95,8 +89,8 @@
 	</jsp:declaration>
 
 ----
-
-== .xml file
+[start=4]
+. xml file
 - xml file name == transaction name(in .xml file)
  ==>  should be identical!
 - sql ="field value" (in hong.xml) == hongAction.jspx method name 
@@ -158,3 +152,10 @@
 </transaction>
 ----
 
+== *things to know*
+
+- WebContent is the highest level of web page directories ==>path starts right under the /WebContent/~
+- identifiers :
+  "#" = id  /"."= class 
+- serialize() : 개발을 쉽게 하기 위함, 있는 값 다 던지는 것
+ ==> do not use it!
