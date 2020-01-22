@@ -53,7 +53,7 @@
 [start=3]
 . hongAction.jspx 실행 -> getUserId 함수 실행
   * input.put("cmd", "getUserId"); -> 인풋값은 'cmd'와 'getUserId'
-  * output = interact.execute("/hong/Hong", input); -> 아웃풋은 hong 폴더 및 Hong.xml에 인풋을 넣은 값
+  * output = interact.execute("/hong/Hong", input); -> 아웃풋은 hong 폴더 아래 Hong.xml에 인풋을 넣은 값
 ----
 <jsp:declaration>
 	<![CDATA[
