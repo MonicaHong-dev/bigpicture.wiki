@@ -1,7 +1,7 @@
 
 = Small Picture (DB 불러오기)
  
- 1. http://localhost:8080/call/admin/main.jspx?cmd=main 에서 실시간 모니터링 클릭
+ 1. http://localhost:8080/call/admin/main.jspx?cmd=main 에서 실시간 모니터링(예) 클릭
  2. 사번과 이름 입력창에서 이름 입력 -> 클릭시 _function fn_getUserId()_ 실행
 
 ----
